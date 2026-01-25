@@ -116,7 +116,6 @@ export default function LaptopScroll() {
         return () => {
             window.removeEventListener('resize', setCanvasSize);
             anim.kill();
-            ScrollTrigger.getAll().forEach(st => st.kill());
         };
     }, [imagesLoaded]);
 
@@ -128,7 +127,7 @@ export default function LaptopScroll() {
         >
             <div
                 className="fixed inset-0 w-full h-full pointer-events-none"
-                style={{ zIndex: 10 }} // Por encima de capas base, bajo capas de interacción
+                style={{ zIndex: 100 }} // Por encima de capas base, bajo capas de interacción
             >
                 <canvas
                     ref={canvasRef}

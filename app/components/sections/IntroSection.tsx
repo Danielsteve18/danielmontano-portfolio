@@ -7,17 +7,16 @@ import Header from "../Header";
 export default function IntroSection() {
     return (
         <section
-            className="fixed inset-0 p-12 flex pointer-events-auto items-center justify-between overflow-hidden"
+            className="fixed inset-0 p-12 hidden md:flex pointer-events-auto items-center justify-between overflow-hidden"
         >
             <Header />
 
             {/* Lado Gris (Izquierdo) - EN FRENTE (z-20) */}
             <div className="relative h-full flex items-center z-20" style={{ width: '42%' }}>
                 <div
-                    className="w-full h-full bg-[#ebebeb] shadow-[0_20px_50px_rgba(0,0,0,0.1)] rounded-[3rem] border border-white flex flex-col justify-center"
-                    style={{ transform: 'skewX(-8deg)' }}
+                    className="w-full h-full bg-[#ebebeb] shadow-[0_20px_50px_rgba(0,0,0,0.1)] rounded-[3rem] border border-white flex flex-col justify-center -skew-x-[8deg]"
                 >
-                    <div className="w-full max-w-sm mx-auto px-10" style={{ transform: 'skewX(8deg)' }}>
+                    <div className="w-full max-w-sm mx-auto px-10 skew-x-[8deg]">
                         <div className="mb-6 flex items-center gap-3">
                             <span className="text-4xl animate-bounce drop-shadow-sm">👋</span>
                             <span className="bg-blue-600 text-white px-4 py-1.5 rounded-full font-black text-lg rotate-[-3deg] shadow-lg">Hola!</span>
@@ -55,11 +54,10 @@ export default function IntroSection() {
             {/* Lado Negro (Derecho) - DETRÁS (z-0) */}
             <div className="relative h-full flex items-center z-0" style={{ width: '42%' }}>
                 <div
-                    className="w-full h-full bg-zinc-950 shadow-[0_20px_60px_rgba(0,0,0,0.4)] rounded-[3rem] border border-white/5 flex flex-col justify-center translate-x-4"
-                    style={{ transform: 'skewX(-8deg)' }}
+                    className="w-full h-full bg-zinc-950 shadow-[0_20px_60px_rgba(0,0,0,0.4)] rounded-[3rem] border border-white/5 flex flex-col justify-center -translate-x-12 -skew-x-[8deg]"
                 >
                     {/* Contenido (Anti-skew) */}
-                    <div className="w-full max-w-sm mx-auto px-12 flex flex-col items-center text-center" style={{ transform: 'skewX(8deg)' }}>
+                    <div className="w-full max-w-sm mx-auto px-12 flex flex-col items-center text-center skew-x-[8deg]">
                         <div className="mb-8 relative group">
                             <div className="absolute inset-0 bg-blue-500/20 blur-[80px] rounded-full group-hover:bg-blue-600/40 transition-all duration-1000" />
                             <div className="relative p-1 bg-gradient-to-br from-blue-500/30 to-white/5 rounded-full">
