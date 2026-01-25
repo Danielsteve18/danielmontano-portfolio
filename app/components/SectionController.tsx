@@ -16,7 +16,6 @@ interface SectionControllerProps {
  */
 export default function SectionController({ children, type, endScroll = 400 }: SectionControllerProps) {
     const sectionRef = useRef<HTMLDivElement>(null);
-    const [isVisible, setIsVisible] = useState(true);
 
     useEffect(() => {
         gsap.registerPlugin(ScrollTrigger);
@@ -25,38 +24,34 @@ export default function SectionController({ children, type, endScroll = 400 }: S
         const ctx = gsap.context(() => {
             if (type === 'fade') {
                 gsap.to(sectionRef.current, {
-                    opacity: 0,
+                    autoAlpha: 0,
                     pointerEvents: 'none',
                     ease: "none",
                     scrollTrigger: {
-                        trigger: document.body,
+                        trigger: document.documentElement,
                         start: "top top",
                         end: endScroll.toString(),
                         scrub: true,
-                        onUpdate: (self) => {
-                            // Si el progreso supera el 99%, forzamos el desmontaje visual
-                            if (self.progress > 0.99 && isVisible) {
-                                setIsVisible(false);
-                            } else if (self.progress <= 0.99 && !isVisible) {
-                                setIsVisible(true);
-                            }
-                        }
                     }
                 });
             }
         }, sectionRef);
 
-        return () => ctx.revert();
-    }, [type, endScroll, isVisible]);
+        // Pequeño retardo para asegurar que el DOM esté listo antes del refresh
+        const timer = setTimeout(() => {
+            ScrollTrigger.refresh();
+        }, 100);
+
+        return () => {
+            ctx.revert();
+            clearTimeout(timer);
+        };
+    }, [type, endScroll]);
 
     return (
         <div
             ref={sectionRef}
             className="relative w-full"
-            style={{
-                display: isVisible ? 'block' : 'none',
-                transition: 'opacity 0.3s ease'
-            }}
         >
             {children}
         </div>

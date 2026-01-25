@@ -2,6 +2,7 @@
 
 import LaptopScroll from "./components/LaptopScroll";
 import IntroSection from "./components/sections/IntroSection";
+import IntroSectionMobile from "./components/sections/IntroSectionMobile";
 import SectionController from "./components/SectionController";
 
 export default function Home() {
@@ -13,8 +14,9 @@ export default function Home() {
 
       <main className="relative w-full">
         {/* Secciones del portafolio controladas */}
-        <SectionController type="fade" endScroll={600}>
+        <SectionController type="fade" endScroll="125vh">
           <IntroSection />
+          <IntroSectionMobile />
         </SectionController>
 
         {/* Espacio para el recorrido de la animación */}
