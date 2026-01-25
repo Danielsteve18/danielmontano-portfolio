@@ -18,15 +18,14 @@ export default function LaptopScroll() {
         const context = canvas.getContext('2d');
         if (!context) return;
 
-        const frameCount = 58;
+        const frameCount = 49;
         const images: HTMLImageElement[] = [];
         const sequence = { frame: 0 };
 
         const getFrameUrl = (index: number) => {
-            const num = 59 - index;
+            const num = 49 - index;
             const fileName = num.toString().padStart(2, '0');
-            // IMPORTANTE: El nombre de la carpeta debe coincidir exactamente (FondoPc)
-            return `/FondoPc/${fileName}.png`;
+            return `/FondoPc/frame_${fileName}.png`;
         };
 
         function render() {
@@ -42,9 +41,9 @@ export default function LaptopScroll() {
                 context.imageSmoothingEnabled = true;
                 context.imageSmoothingQuality = 'high';
 
-                // Mantener el tamaño solicitado con el factor 1.0
+                // Mantener el tamaño solicitado con el factor 0.6 (40% más pequeño)
                 const baseScale = Math.min(canvas.width / (img.width * window.devicePixelRatio), canvas.height / (img.height * window.devicePixelRatio));
-                const scale = baseScale * 1.0 * window.devicePixelRatio;
+                const scale = baseScale * 0.6 * window.devicePixelRatio;
 
                 const w = img.width * scale;
                 const h = img.height * scale;
@@ -101,10 +100,10 @@ export default function LaptopScroll() {
             snap: 'frame',
             ease: 'none',
             scrollTrigger: {
-                trigger: containerRef.current,
+                trigger: document.documentElement,
                 start: 'top top',
                 end: 'bottom bottom',
-                scrub: 0.5,
+                scrub: 1.5, // Un poco más lento para mejor sincronización
                 onUpdate: () => render(),
             },
         });
@@ -124,12 +123,12 @@ export default function LaptopScroll() {
     return (
         <div
             ref={containerRef}
-            className="relative w-full"
-            style={{ height: '400vh' }}
+            className="relative w-full overflow-visible"
+            style={{ height: '500vh' }}
         >
             <div
                 className="fixed inset-0 w-full h-full pointer-events-none"
-                style={{ zIndex: -1 }} // Detrás de todo
+                style={{ zIndex: 10 }} // Por encima de capas base, bajo capas de interacción
             >
                 <canvas
                     ref={canvasRef}
