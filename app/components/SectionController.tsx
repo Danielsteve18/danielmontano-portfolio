@@ -7,6 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 interface SectionControllerProps {
     children: ReactNode;
     type: 'fade' | 'slide' | 'reveal';
+    startScroll?: string | number;
     endScroll?: string | number;
 }
 
@@ -14,7 +15,7 @@ interface SectionControllerProps {
  * SectionController: Un componente maestro diseñado para controlar la visibilidad 
  * y animaciones de entrada/salida de secciones rebeldes.
  */
-export default function SectionController({ children, type, endScroll = 400 }: SectionControllerProps) {
+export default function SectionController({ children, type, startScroll = "top top", endScroll = 400 }: SectionControllerProps) {
     const sectionRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
@@ -34,6 +35,20 @@ export default function SectionController({ children, type, endScroll = 400 }: S
                         scrub: true,
                     }
                 });
+            } else if (type === 'reveal') {
+                gsap.fromTo(sectionRef.current,
+                    { autoAlpha: 0 },
+                    {
+                        autoAlpha: 1,
+                        ease: "none",
+                        scrollTrigger: {
+                            trigger: document.documentElement,
+                            start: startScroll.toString(),
+                            end: endScroll.toString(),
+                            scrub: true,
+                        }
+                    }
+                );
             }
         }, sectionRef);
 
