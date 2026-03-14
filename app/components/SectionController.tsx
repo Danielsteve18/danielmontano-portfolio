@@ -17,6 +17,38 @@ interface SectionControllerProps {
  */
 export default function SectionController({ children, type, startScroll = "top top", endScroll = 400 }: SectionControllerProps) {
     const sectionRef = useRef<HTMLDivElement>(null);
+    const [shouldMount, setShouldMount] = useState(true);
+
+    // Determinar si debe usar montaje condicional
+    // Solo para type="reveal" con startScroll definido explícitamente
+    const useConditionalMount = type === 'reveal' && startScroll !== "top top";
+
+    useEffect(() => {
+        if (!useConditionalMount) return;
+
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Convertir startScroll a número (ej: "345vh" -> 345)
+        const startValue = typeof startScroll === 'string'
+            ? parseFloat(startScroll.replace('vh', ''))
+            : startScroll;
+
+        // Montar cuando el scroll alcance el 80% del startScroll
+        const mountThreshold = startValue * 0.8;
+
+        const checkScroll = () => {
+            const scrollY = window.scrollY;
+            const viewportHeight = window.innerHeight;
+            const scrollVh = (scrollY / viewportHeight) * 100;
+
+            setShouldMount(scrollVh >= mountThreshold);
+        };
+
+        checkScroll();
+        window.addEventListener('scroll', checkScroll);
+
+        return () => window.removeEventListener('scroll', checkScroll);
+    }, [startScroll, useConditionalMount]);
 
     useEffect(() => {
         gsap.registerPlugin(ScrollTrigger);
@@ -61,7 +93,12 @@ export default function SectionController({ children, type, startScroll = "top t
             ctx.revert();
             clearTimeout(timer);
         };
-    }, [type, endScroll]);
+    }, [type, endScroll, shouldMount]);
+
+    // Si usa montaje condicional y no debe montar, no renderizar nada
+    if (useConditionalMount && !shouldMount) {
+        return null;
+    }
 
     return (
         <div

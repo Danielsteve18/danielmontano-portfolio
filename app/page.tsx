@@ -5,6 +5,7 @@ import IntroSection from "./components/sections/IntroSection";
 import IntroSectionMobile from "./components/sections/IntroSectionMobile";
 import SectionController from "./components/SectionController";
 import StackSection from "./components/sections/StackSection";
+import TechRainSection from "./components/sections/TechRainSection";
 
 export default function Home() {
   return (
@@ -23,6 +24,12 @@ export default function Home() {
         {/* Stack Section - Aparece con efecto 'reveal' después de la primera */}
         <SectionController type="reveal" startScroll="125vh" endScroll="145vh">
           <StackSection />
+        </SectionController>
+
+        {/* Tech Rain Section - Lluvia de tecnologías interactiva */}
+        {/* Debe iniciar después de StackSection (que va hasta ~345vh internamente) */}
+        <SectionController type="reveal" startScroll="345vh" endScroll="500vh">
+          <TechRainSection />
         </SectionController>
 
         {/* Espacio para el recorrido de la animación */}
