@@ -4,7 +4,7 @@ import Image from "next/image";
 
 export default function IntroSectionMobile() {
     return (
-        <section className="fixed inset-0 flex flex-col p-4 z-20 pointer-events-auto md:hidden overflow-y-auto pt-20 pb-8 no-scrollbar">
+        <section className="relative w-full min-h-screen flex flex-col p-4 z-20 pointer-events-auto md:hidden overflow-y-auto pt-20 pb-8 no-scrollbar">
             {/* Tarjeta Superior (Gris) - Refinada */}
             <div className="w-full min-h-[38vh] bg-[#ebebeb] rounded-[2rem] shadow-xl border border-white p-6 flex flex-col justify-center relative z-20">
                 <div className="mb-4 flex items-center gap-2">

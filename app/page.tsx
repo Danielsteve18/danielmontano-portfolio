@@ -9,31 +9,28 @@ import TechRainSection from "./components/sections/TechRainSection";
 
 export default function Home() {
   return (
-    <div className="relative min-h-[500vh] font-sans bg-white overflow-x-hidden">
+    <div className="relative min-h-screen font-sans bg-white overflow-x-hidden">
 
       {/* Background Animation (Laptop) */}
       <LaptopScroll />
 
       <main className="relative w-full">
-        {/* Secciones del portafolio controladas */}
-        <SectionController type="fade" endScroll="125vh">
+        {/* Secciones del portafolio, ahora fluyen naturalmente con GSAP Pinning */}
+        
+        {/* Intro Section - Mantiene el fade global */}
+        <SectionController type="fade" endScroll="100vh">
           <IntroSection />
           <IntroSectionMobile />
         </SectionController>
 
-        {/* Stack Section - Aparece con efecto 'reveal' después de la primera */}
-        <SectionController type="reveal" startScroll="125vh" endScroll="145vh">
-          <StackSection />
-        </SectionController>
+        {/* Stack Section */}
+        <StackSection />
 
-        {/* Tech Rain Section - Lluvia de tecnologías interactiva */}
-        {/* Debe iniciar después de StackSection (que va hasta ~345vh internamente) */}
-        <SectionController type="reveal" startScroll="345vh" endScroll="500vh">
-          <TechRainSection />
-        </SectionController>
+        {/* Espacio para permitir que la laptop se abra y respire la transición */}
+        <div className="h-[150vh] pointer-events-none" />
 
-        {/* Espacio para el recorrido de la animación */}
-        <div className="pointer-events-none h-[500vh]" />
+        {/* Tech Rain Section */}
+        <TechRainSection />
       </main>
     </div>
   );

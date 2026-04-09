@@ -84,17 +84,20 @@ export default function TechRainSection() {
         const ctx = gsap.context(() => {
             const tl = gsap.timeline({
                 scrollTrigger: {
-                    trigger: document.documentElement,
-                    start: "345vh",
-                    end: "500vh",
+                    trigger: containerRef.current,
+                    start: "top top",
+                    end: "+=2000",
                     scrub: 1,
+                    pin: true,
                 }
             });
 
+            // Esperar a que la laptop se estabilice abierta
+            tl.to({}, { duration: 1.0 });
+
             // Entrada suave
-            tl.fromTo(containerRef.current,
-                { opacity: 0 },
-                { opacity: 1, duration: 0.5 }
+            tl.to(containerRef.current,
+                { opacity: 1, pointerEvents: "auto", duration: 0.5 }
             );
 
             // Mantener visible durante la mayor parte del scroll
@@ -194,8 +197,7 @@ export default function TechRainSection() {
         <>
             <section
                 ref={containerRef}
-                className="fixed inset-0 bg-gradient-to-br from-blue-50 via-white to-purple-50 overflow-hidden flex items-center justify-center"
-                style={{ zIndex: 50 }}
+                className="relative w-full h-screen opacity-0 pointer-events-none bg-gradient-to-br from-blue-50 via-white to-purple-50 overflow-hidden flex items-center justify-center"
             >
                 {/* Title */}
                 <div ref={titleRef} className="relative z-10 text-center px-8 pointer-events-none">
@@ -207,12 +209,12 @@ export default function TechRainSection() {
                     </p>
                 </div>
 
-                {/* Falling particles */}
-                <div ref={particlesContainerRef} className="absolute inset-0">
+                {/* Falling particles (A TRAVÉS DE TODA LA PANTALLA) */}
+                <div ref={particlesContainerRef} className="absolute inset-0 pointer-events-none">
                     {particles.map((particle) => (
                         <div
                             key={particle.id}
-                            className="tech-particle absolute pointer-events-auto cursor-pointer transition-all duration-200 hover:scale-125 hover:z-50 active:scale-90"
+                            className="tech-particle absolute pointer-events-auto cursor-pointer hover:scale-125 active:scale-90"
                             style={{
                                 left: `${particle.x}%`,
                                 top: `${particle.y}%`,

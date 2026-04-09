@@ -54,10 +54,11 @@ export default function StackSection() {
         const ctx = gsap.context(() => {
             const tl = gsap.timeline({
                 scrollTrigger: {
-                    trigger: document.documentElement,
-                    start: "125vh",
-                    end: "+=220%",
+                    trigger: containerRef.current,
+                    start: "top top",
+                    end: "+=2500", // Dura 2500px de scroll anclado
                     scrub: 1,
+                    pin: true,
                 }
             });
 
@@ -179,7 +180,7 @@ export default function StackSection() {
     }, [dimensions, ALL_SKILLS.length]);
 
     return (
-        <section ref={containerRef} className="fixed inset-0 p-12 flex flex-col items-center overflow-hidden pointer-events-none bg-white">
+        <section ref={containerRef} className="relative w-full h-screen p-12 flex flex-col items-center overflow-hidden pointer-events-none bg-white">
             {/* SVG Layer */}
             <svg className="absolute inset-0 w-full h-full pointer-events-none z-0 opacity-30">
                 {ALL_SKILLS.map((skill, i) => (

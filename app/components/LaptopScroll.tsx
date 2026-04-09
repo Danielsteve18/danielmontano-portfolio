@@ -18,14 +18,16 @@ export default function LaptopScroll() {
         const context = canvas.getContext('2d');
         if (!context) return;
 
-        const frameCount = 49;
+        const frameCount = 103;
         const images: HTMLImageElement[] = [];
         const sequence = { frame: 0 };
 
         const getFrameUrl = (index: number) => {
-            const num = 49 - index;
-            const fileName = num.toString().padStart(2, '0');
-            return `/FondoPc/frame_${fileName}.png`;
+            // Si la animación se reproduce al revés (ej: abriéndose o cerrándose incorrectamente),
+            // usa 'const num = 103 - index;' tal cual estaba con el '49 - index'.
+            const num = index + 1;
+            const fileName = num.toString().padStart(3, '0');
+            return `/PcGithub/frame_${fileName}.png`;
         };
 
         function render() {
@@ -41,9 +43,9 @@ export default function LaptopScroll() {
                 context.imageSmoothingEnabled = true;
                 context.imageSmoothingQuality = 'high';
 
-                // Mantener el tamaño solicitado con el factor 0.6 (40% más pequeño)
+                // Mantener el tamaño solicitado con el factor 0.7 (0.5 más pequeño que 1.2)
                 const baseScale = Math.min(canvas.width / (img.width * window.devicePixelRatio), canvas.height / (img.height * window.devicePixelRatio));
-                const scale = baseScale * 0.6 * window.devicePixelRatio;
+                const scale = baseScale * 0.7 * window.devicePixelRatio;
 
                 const w = img.width * scale;
                 const h = img.height * scale;
@@ -122,22 +124,17 @@ export default function LaptopScroll() {
     return (
         <div
             ref={containerRef}
-            className="relative w-full overflow-visible"
-            style={{ height: '500vh' }}
+            className="fixed inset-0 w-full h-full pointer-events-none"
+            style={{ zIndex: 100 }} // Por encima de capas base, bajo capas de interacción
         >
-            <div
-                className="fixed inset-0 w-full h-full pointer-events-none"
-                style={{ zIndex: 100 }} // Por encima de capas base, bajo capas de interacción
-            >
-                <canvas
-                    ref={canvasRef}
-                    className="w-full h-full block"
-                    style={{
-                        filter: 'contrast(1.05) brightness(1.02)',
-                        imageRendering: 'auto'
-                    }}
-                />
-            </div>
+            <canvas
+                ref={canvasRef}
+                className="w-full h-full block"
+                style={{
+                    filter: 'contrast(1.05) brightness(1.02)',
+                    imageRendering: 'auto'
+                }}
+            />
         </div>
     );
 }

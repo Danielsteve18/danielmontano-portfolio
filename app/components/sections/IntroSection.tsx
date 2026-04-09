@@ -7,7 +7,7 @@ import Header from "../Header";
 export default function IntroSection() {
     return (
         <section
-            className="fixed inset-0 p-12 hidden md:flex pointer-events-auto items-center justify-between overflow-hidden"
+            className="relative w-full h-screen p-12 hidden md:flex pointer-events-auto items-center justify-between overflow-hidden"
         >
             <Header />
 
